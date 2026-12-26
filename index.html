@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web GIS Transportasi Surabaya</title>
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    crossorigin=""
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <h1>Web GIS Transportasi Surabaya</h1>
+      <p>Pemetaan stasiun, terminal, koridor jalur, dan zona layanan angkutan</p>
+    </div>
+    <div class="header-actions">
+      <button id="btn-zoom-in" type="button" title="Zoom In">+</button>
+      <button id="btn-zoom-out" type="button" title="Zoom Out">-</button>
+      <button id="btn-reset" type="button">Reset Peta</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="map-wrapper">
+      <div id="map" aria-label="Peta Digital Transportasi Surabaya"></div>
+    </section>
+
+    <aside class="info-panel" aria-live="polite">
+      <h2>Panel Informasi Lokasi</h2>
+      <p class="panel-hint">Klik salah satu marker pada peta atau pilih daftar di bawah.</p>
+
+      <div id="location-detail" class="detail-card">
+        <span class="badge">Siap Dipilih</span>
+        <h3 id="detail-name">Belum ada lokasi dipilih</h3>
+        <p id="detail-category"><strong>Kategori:</strong> -</p>
+        <p id="detail-address"><strong>Alamat:</strong> -</p>
+        <p id="detail-desc"><strong>Deskripsi:</strong> Klik marker di peta untuk melihat detail lengkap.</p>
+      </div>
+
+      <div class="list-section">
+        <h3>Daftar Titik Transportasi (5)</h3>
+        <ul id="location-list" class="location-list"></ul>
+      </div>
+
+      <div class="legend">
+        <h3>Legenda</h3>
+        <div class="legend-item"><span class="swatch marker-swatch"></span> Marker Lokasi (Stasiun/Terminal)</div>
+        <div class="legend-item"><span class="swatch line-swatch"></span> Polyline: Koridor Utara–Selatan</div>
+        <div class="legend-item"><span class="swatch poly-swatch"></span> Polygon: Zona Inti Mobilitas Kota</div>
+      </div>
+    </aside>
+  </main>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    crossorigin=""
+  ></script>
+  <script src="script.js"></script>
+</body>
+</html>
